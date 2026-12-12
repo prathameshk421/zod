@@ -96,6 +96,17 @@ test("get options", () => {
   // numeric enums carry reverse-mapping keys; options lists only what parse accepts
   expect(z.enum(Fish).options).toEqual([Fish.Tuna, Fish.Trout]);
   expect(z.enum(Fish).safeParse("Tuna").success).toEqual(false);
+
+  enum Color {
+    Red = "red",
+    Rouge = "red",
+    Blue = "blue",
+  }
+  expect(z.enum(Color).options).toEqual(["red", "red", "blue"]);
+
+  const zero = z.enum({ NegativeZero: -0 });
+  expect(Object.is(zero.options[0], -0)).toBe(true);
+  expect(Object.is(zero.parse(-0), -0)).toBe(true);
 });
 
 test("readonly enum", () => {
